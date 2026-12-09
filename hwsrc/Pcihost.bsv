@@ -4,6 +4,7 @@ import Vector::*;
 import ConfigReg::*;
 import RegIf::*;
 import PcihostRegs::*;
+import EcamAddr::*;
 
 typedef struct {
   Bool msi;
@@ -62,8 +63,8 @@ module mkPcihost#(PcihostCfg cfg)(PcihostIfc#(aw, dw, slots))
       Bit#(12) a = truncate(req.addr);
       if (a < 12'h400 && r.bridge_ctrl[0] == 1'b1) begin
         hitsR <= hitsR + 1;
-        Bit#(4) sl = zeroExtend(a[9:8]);
-        Bit#(6) off = a[7:2];
+        Bit#(4) sl = ecamSlot(a);
+        Bit#(6) off = ecamOff(a);
         if (sl >= fromInteger(nSlots)) begin
           return RegRsp { rdata: zeroExtend(32'hFFFF_FFFF), err: False };
         end else begin
@@ -72,8 +73,8 @@ module mkPcihost#(PcihostCfg cfg)(PcihostIfc#(aw, dw, slots))
             Bit#(32) v = truncate(req.wdata);
             case (off)
               6'h01: cmdR[si]     <= v[15:0];
-              6'h04: bar0R[si]    <= v & 32'hFFF0_0000; // 1MB probe mask
-              6'h05: bar1R[si]    <= v & 32'hFFFF_0000; // 64KB probe mask
+              6'h04: bar0R[si]    <= pciBarMask0(v); // 1MB probe mask
+              6'h05: bar1R[si]    <= pciBarMask1(v); // 64KB probe mask
               6'h0F: intLineR[si] <= v[7:0];
               6'h10: if (cfg.msi) msiEnR[si]   <= v[16];
               6'h11: if (cfg.msi) msiAddrR[si] <= v & 32'hFFFF_FFFC;
@@ -84,7 +85,7 @@ module mkPcihost#(PcihostCfg cfg)(PcihostIfc#(aw, dw, slots))
           end else begin
             Bit#(32) rd = 0;
             case (off)
-              6'h00: begin Bit#(16) did = 16'h0001 + zeroExtend(sl); rd = { did, 16'h5852 }; end
+              6'h00: rd = ecamDevId(sl);
               6'h01: rd = { 16'h0010, cmdR[si] };
               6'h02: rd = 32'h0200_0001;
               6'h04: rd = bar0R[si];
