@@ -5,8 +5,8 @@
   "design_name": "pcihost",
   "description": "",
   "root_path": "/tmp/syn",
-  "created_at": "2026-12-08T15:14:20.605465+00:00",
-  "updated_at": "2026-12-08T15:14:20.605465+00:00",
+  "created_at": "2026-12-09T04:31:24.181954+00:00",
+  "updated_at": "2026-12-09T04:31:24.181954+00:00",
   "base_design": {
     "pdk": "ics55",
     "pdk_root": "/home/runner/.local/share/ecc/pdks/icsprout55/v1.10.102",
@@ -44,8 +44,8 @@
       "start_step": "Synth",
       "end_step": "Synth",
       "status": "success",
-      "created_at": "2026-12-08T15:14:20.605465+00:00",
-      "updated_at": "2026-12-08T15:14:40.126325+00:00",
+      "created_at": "2026-12-09T04:31:24.181954+00:00",
+      "updated_at": "2026-12-09T04:31:46.593697+00:00",
       "parameter_patch": {},
       "metrics_summary": {},
       "step_metrics": {}
